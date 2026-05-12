@@ -1,0 +1,139 @@
+<div class="container mt-4">
+
+  <div class="card bg-dark text-white p-4 shadow border-warning">
+
+    <h2 class="text-warning mb-4">
+      Registro de Jugador (Grupo 2)
+    </h2>
+
+    <form #formJugador="ngForm"
+          (ngSubmit)="enviar(formJugador)">
+
+      <!-- NICK -->
+      <div class="mb-3">
+
+        <label class="form-label">
+          Nick Gamer
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="nick"
+          [(ngModel)]="nick"
+          required
+          minlength="3"
+          #nickRef="ngModel"
+
+          [class.is-invalid]="nickRef.invalid && nickRef.touched">
+
+        <div
+          class="invalid-feedback">
+
+          Nick obligatorio (mínimo 3 caracteres)
+
+        </div>
+
+      </div>
+
+      <!-- JUEGO -->
+      <div class="mb-3">
+
+        <label class="form-label">
+          Juego Principal
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="juego"
+          [(ngModel)]="juego"
+          required
+          #juegoRef="ngModel"
+
+          [class.is-invalid]="juegoRef.invalid && juegoRef.touched">
+
+        <div class="invalid-feedback">
+
+          El juego es obligatorio
+
+        </div>
+
+      </div>
+
+      <!-- NIVEL -->
+      <div class="mb-3">
+
+        <label class="form-label">
+          Nivel / Rango
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="nivel"
+          [(ngModel)]="nivel"
+          required
+          #nivelRef="ngModel"
+
+          [class.is-invalid]="nivelRef.invalid && nivelRef.touched">
+
+        <div class="invalid-feedback">
+
+          El nivel es obligatorio
+
+        </div>
+
+      </div>
+
+      <!-- BOTON -->
+      <button
+        class="btn btn-warning w-100 fw-bold"
+        type="submit"
+        [disabled]="formJugador.invalid">
+
+        REGISTRAR JUGADOR
+
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- LISTA -->
+  <div
+    *ngIf="jugadores.length > 0"
+    class="card mt-4 bg-secondary text-white">
+
+    <div class="card-body">
+
+      <h4 class="text-warning mb-3">
+        Lista de Jugadores
+      </h4>
+
+      <div
+        *ngFor="let jugador of jugadores"
+        class="border-bottom pb-2 mb-3">
+
+        <p>
+          <strong>Nick:</strong>
+          {{ jugador.nick }}
+        </p>
+
+        <p>
+          <strong>Juego:</strong>
+          {{ jugador.juego }}
+        </p>
+
+        <p>
+          <strong>Nivel:</strong>
+          {{ jugador.nivel }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

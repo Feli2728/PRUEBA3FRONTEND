@@ -1,0 +1,88 @@
+<div class="container mt-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+      <div class="card bg-dark text-white border-warning shadow p-4">
+
+        <h1 class="text-warning text-center mb-4">
+          🎮 Gamer App
+        </h1>
+
+        <p class="text-center mb-4">
+          Inicia sesión para acceder al registro de jugadores
+        </p>
+
+        <form (ngSubmit)="login()">
+
+          <!-- USUARIO -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Usuario
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="usuario"
+              name="usuario"
+              required>
+
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Contraseña
+            </label>
+
+            <input
+              type="password"
+              class="form-control"
+              [(ngModel)]="password"
+              name="password"
+              required>
+
+          </div>
+
+          <!-- ERROR -->
+          <div
+            *ngIf="error"
+            class="alert alert-danger">
+
+            {{ error }}
+
+          </div>
+
+          <!-- BOTON -->
+          <button
+            type="submit"
+            class="btn btn-warning w-100 fw-bold">
+
+            INGRESAR
+
+          </button>
+
+        </form>
+
+        <!-- DATOS -->
+        <div class="mt-4 text-center">
+
+          <small class="text-secondary">
+
+            
+
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
